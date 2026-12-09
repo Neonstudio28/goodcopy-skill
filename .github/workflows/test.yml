@@ -9,10 +9,10 @@ jobs:
         with:
           node-version: 22
       - name: copy-lint unit tests
-        run: node --test skills/copywise/tests/copy-lint.test.mjs
+        run: node --test skills/goodcopy/tests/copy-lint.test.mjs
       - name: examples gate (bad must FAIL, good must PASS)
         run: |
-          node skills/copywise/scripts/copy-lint.mjs examples/good.html --instructions examples/instructions.txt
-          if node skills/copywise/scripts/copy-lint.mjs examples/bad-leak.html --instructions examples/instructions.txt; then
+          node skills/goodcopy/scripts/copy-lint.mjs examples/good.html --instructions examples/instructions.txt
+          if node skills/goodcopy/scripts/copy-lint.mjs examples/bad-leak.html --instructions examples/instructions.txt; then
             echo "bad-leak.html must FAIL the gate"; exit 1
           fi

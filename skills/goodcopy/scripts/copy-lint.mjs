@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
-  copywise-skill copy-lint.mjs - lint user-visible copy for slop, leaked instructions,
+  goodcopy-skill copy-lint.mjs - lint user-visible copy for slop, leaked instructions,
   process talk, and over-used devices. Node 20+, no dependencies.
 
     node copy-lint.mjs <page.html | draft.md | file.txt> [more...]

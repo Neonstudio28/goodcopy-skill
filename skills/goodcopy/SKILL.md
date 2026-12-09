@@ -1,5 +1,5 @@
 ---
-name: copywise
+name: goodcopy
 description: >-
   Apple-level copywriting for AI agents: plain, benefit-first headlines, subheads, section
   copy, buttons and microcopy for websites, apps, landing pages and any user-visible text,
@@ -15,7 +15,7 @@ description: >-
   or copy full of words like seamless, elevate, unlock, supercharge.
 ---
 
-# copywise
+# goodcopy
 
 Write the copy a good company would ship: in five seconds a stranger knows what this is,
 who it is for, and why it beats the alternative — in words the client would say out loud.

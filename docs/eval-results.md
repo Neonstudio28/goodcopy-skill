@@ -7,7 +7,7 @@ word/pattern checks per assertion).
 
 ## Lint unit tests — 39/39
 
-`node --test skills/copywise/tests/copy-lint.test.mjs`
+`node --test skills/goodcopy/tests/copy-lint.test.mjs`
 
 Covers: slop words + literal exceptions (climbing harness, bespoke tailoring, “powerful
 2,000 W”), stock phrases, residue incl. bracketed placeholders (`[Bakery Name]`, `[price]`)
@@ -19,7 +19,7 @@ figures with `--facts` sourcing, waivers, markdown drafts, usage exit 2.
 ## Behavioural evals — iteration 1 (2026-12-09)
 
 5 cases × 5 assertions × 2 configurations, one run each. Prompts, assertions and
-graders are versioned in `skills/copywise/evals/`; full outputs + grading
+graders are versioned in `skills/goodcopy/evals/`; full outputs + grading
 live in the (gitignored) workspace and its `benchmark.json`/`review.html`.
 
 | Case | With skill | Without skill | What separated them |

@@ -1,7 +1,7 @@
 .DS_Store
 node_modules/
-skills/copywise-workspace/
-skills/copywise/evals/results/
+skills/goodcopy-workspace/
+skills/goodcopy/evals/results/
 .copy/
 *.log
 examples/demo-project/frames/

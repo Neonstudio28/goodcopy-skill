@@ -3,7 +3,7 @@
 Ten cycles of: attack the skill/lint with a concrete adversarial fixture, prove the
 failure against the *current* build, fix it, re-test. Each cycle ends with the full
 unit suite. Fixtures were run in a scratch lab; permanent regression tests live in
-`skills/copywise/tests/copy-lint.test.mjs` (named `cycleN: …`).
+`skills/goodcopy/tests/copy-lint.test.mjs` (named `cycleN: …`).
 
 Baseline before Cycle 1: 23/23 unit tests, behavioural eval iteration 1 at
 with-skill 25/25 vs baseline 16/25. That looked finished. It wasn't.
@@ -210,7 +210,8 @@ after page GATE: PASS.
   directional evidence (+0.36), not a population rate. The exact-copy case is
   non-discriminating by design; the paraphrase-pressure case covers judgement
   the regex can't.
-- Naming: `copywise` is a placeholder with trademark colour.
-  `Copywise` was recommended before pushing; decision left with the owner.
+- Naming: the placeholder name carried trademark colour. The owner chose
+  **GoodCopy** (over the initially recommended Copywise) before the public push;
+  repo, skill folder, install name, and plugin were renamed accordingly.
 - Antonym/paraphrase leaks with *unlisted* synonyms (e.g. “a recording” before
   Cycle 9's synonym map) degrade to a WARN for human judgement by design.

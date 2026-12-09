@@ -1,17 +1,17 @@
 {
-  "name": "copywise-skill",
+  "name": "goodcopy-skill",
   "description": "Apple-level copywriting for AI agents: leak firewall, fact sheet, voice card, and a copy-lint gate.",
   "owner": { "name": "Neonstudio28" },
   "plugins": [
     {
-      "name": "copywise",
+      "name": "goodcopy",
       "description": "Benefit-first headlines and section copy written from facts, with an instruction-leak firewall and a deterministic copy-lint gate so prompts never ship as public copy.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "source": "./",
-      "skills": ["./skills/copywise"],
+      "skills": ["./skills/goodcopy"],
       "author": { "name": "Neonstudio28" },
-      "homepage": "https://github.com/Neonstudio28/copywise-skill",
-      "repository": "https://github.com/Neonstudio28/copywise-skill",
+      "homepage": "https://github.com/Neonstudio28/goodcopy-skill",
+      "repository": "https://github.com/Neonstudio28/goodcopy-skill",
       "license": "MIT",
       "keywords": ["skills", "frontend", "copywriting", "ux-writing", "marketing", "claude-code"]
     }

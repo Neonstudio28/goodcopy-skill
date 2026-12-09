@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Apply the copywise skill to before.html, live. Steps mirror skills/copywise/SKILL.md.
+# Apply the goodcopy skill to before.html, live. Steps mirror skills/goodcopy/SKILL.md.
 set -uo pipefail
 cd "$(dirname "$0")"
-LINT="../../skills/copywise/scripts/copy-lint.mjs"
+LINT="../../skills/goodcopy/scripts/copy-lint.mjs"
 
 echo "== STEP 0+1: save instruction verbatim, bucket it, fact sheet"
 mkdir -p .copy

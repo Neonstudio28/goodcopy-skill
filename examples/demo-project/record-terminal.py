@@ -114,8 +114,8 @@ try:
     type_cmd("echo '=== the instruction ==='")
     pump(duration=0.4); render()
     type_cmd("cat prompt.txt", settle_quiet=1.0)
-    type_cmd("echo '=== lint BEFORE (no skill) ==='; node ../../skills/copywise/scripts/copy-lint.mjs before.html --instructions prompt.txt; echo LINT_EXIT=$?", settle_quiet=1.4)
-    type_cmd("echo '=== applying the copywise skill ==='; bash apply-skill.sh", settle_fixed=26)
+    type_cmd("echo '=== lint BEFORE (no skill) ==='; node ../../skills/goodcopy/scripts/copy-lint.mjs before.html --instructions prompt.txt; echo LINT_EXIT=$?", settle_quiet=1.4)
+    type_cmd("echo '=== applying the goodcopy skill ==='; bash apply-skill.sh", settle_fixed=26)
     pump(duration=2.0); render()
 finally:
     try:

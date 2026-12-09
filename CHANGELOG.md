@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 — 2026-12-09
+
+Renamed from Copywise to **GoodCopy** at the owner's choice: repo
+`goodcopy-skill`, skill install name `goodcopy`. No functional changes.
+
 ## 1.1.0 — 2026-12-09
 
 Ten brutal-critique cycles (see docs/critique-log.md). Gate hardening:
@@ -15,7 +20,7 @@ demo in examples/demo-project/. 39 lint tests, 6 behavioural eval cases.
 ## 1.0.0 — 2026-12-09
 
 - Initial release.
-- `skills/copywise/SKILL.md` — the run: bucket the instruction, fact sheet,
+- `skills/goodcopy/SKILL.md` — the run: bucket the instruction, fact sheet,
   voice card, copy-first draft, lint gate, stranger/rival tests, report.
 - References: leak firewall (DO/COPY/FACT/CONSTRAINT/META classification and the
   promotion test), copy rules (Apple compression + plain-copy limits + device budgets),

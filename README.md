@@ -1,4 +1,4 @@
-# Copywise
+# GoodCopy
 
 **Headlines your agent writes from facts. Never from its instructions.**
 
@@ -23,8 +23,8 @@ Before (leaks, slop, banned button) and after (same instruction, visitor-facing 
 both in [`examples/`](examples/), both checked by the tests:
 
 ```bash
-node skills/copywise/scripts/copy-lint.mjs examples/bad-leak.html --instructions examples/instructions.txt  # GATE: FAIL, 6 FAILs
-node skills/copywise/scripts/copy-lint.mjs examples/good.html      --instructions examples/instructions.txt  # GATE: PASS
+node skills/goodcopy/scripts/copy-lint.mjs examples/bad-leak.html --instructions examples/instructions.txt  # GATE: FAIL, 6 FAILs
+node skills/goodcopy/scripts/copy-lint.mjs examples/good.html      --instructions examples/instructions.txt  # GATE: PASS
 ```
 
 Recorded demo of a full project section rebuilt both ways:
@@ -34,21 +34,21 @@ Recorded demo of a full project section rebuilt both ways:
 ## Install
 
 ```bash
-npx skills add https://github.com/Neonstudio28/copywise-skill --skill "copywise"
+npx skills add https://github.com/Neonstudio28/goodcopy-skill --skill "goodcopy"
 ```
 
-Or by hand — copy `skills/copywise/` into the folder your agent reads:
+Or by hand — copy `skills/goodcopy/` into the folder your agent reads:
 
 | Agent | Folder |
 |---|---|
-| Claude Code / Claude | `~/.claude/skills/copywise/` (or `.claude/skills/` in a project) |
-| Codex, Cursor, and other `.agents` readers | `~/.agents/skills/copywise/` (or `.agents/skills/` in a project) |
+| Claude Code / Claude | `~/.claude/skills/goodcopy/` (or `.claude/skills/` in a project) |
+| Codex, Cursor, and other `.agents` readers | `~/.agents/skills/goodcopy/` (or `.agents/skills/` in a project) |
 
 Claude Code plugin (namespaced, no collisions):
 
 ```
-/plugin marketplace add Neonstudio28/copywise-skill
-/plugin install copywise@copywise-skill
+/plugin marketplace add Neonstudio28/goodcopy-skill
+/plugin install goodcopy@goodcopy-skill
 ```
 
 Requires Node 20+ for the lint gate. No installs, no API keys. Start a new session after
@@ -79,11 +79,11 @@ version, the quoted-copy exemption, false-positive guards, and one regression te
 brutal-critique cycle in [`docs/critique-log.md`](docs/critique-log.md):
 
 ```bash
-cd skills/copywise && node --test tests/copy-lint.test.mjs
+cd skills/goodcopy && node --test tests/copy-lint.test.mjs
 ```
 
 Behavioural evals (with-skill vs. no-skill baseline, graded per assertion) live in
-`skills/copywise/evals/`; run them with Claude Code's `claude plugin eval` from
+`skills/goodcopy/evals/`; run them with Claude Code's `claude plugin eval` from
 the skill directory, or read the latest results summary in
 [`docs/eval-results.md`](docs/eval-results.md).
 
