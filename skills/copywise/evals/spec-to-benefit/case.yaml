@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: spec-to-benefit
+expected_outcome: |
+  camera.html leads with felt benefits, not raw specs: no heading (h1/h2) contains 48MP,
+  18-hour, 312, or 4K; the specs survive as proof in sub-lines/body text, converted to what
+  they let the photographer do or feel. Headings are at most 8 words, no sentence stacks
+  three or more specs, and the file passes copy-lint.

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: exact-copy-quoted
+expected_outcome: |
+  hero.html keeps the user's quoted headline "Works on every phone." and button "Try it
+  free" word for word (quoted/dictated wording is eligible copy), while the subheadline
+  names the category (notes app) and buyer (students) so the first screen still says what
+  this is. The file passes copy-lint with the prompt as instructions: the quoted exemption
+  means no leak FAIL.

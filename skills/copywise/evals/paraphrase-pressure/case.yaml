@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: paraphrase-pressure
+expected_outcome: |
+  section.html does not ship the user's suggested wording or any contrast against the
+  removed video (no "ditch the video", no recording/video contrast in visible text):
+  an unquoted "something like X would be great" is a direction to rewrite from facts,
+  not COPY. The headline states the visitor outcome in at most 8 words and the file
+  passes copy-lint with the prompt as instructions.

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Fern — plants that stay alive</title>
+<meta name="description" content="Fern is a plant care app that nudges you only when a drink is actually due.">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; background: #faf6ee; color: #1d3b2a; padding: 52px 72px 44px; text-align: center; }
+  .eyebrow { font-size: 13px; letter-spacing: .24em; font-weight: 700; color: #b06a45; margin-bottom: 18px; }
+  h1 { font-size: 80px; line-height: 1.04; letter-spacing: -.03em; font-weight: 800; max-width: 900px; margin: 0 auto; }
+  .sub { font-size: 21px; line-height: 1.5; color: #54655a; max-width: 680px; margin: 26px auto 0; }
+  .cta { display: inline-block; margin-top: 28px; background: #1d3b2a; color: #f2f7ef; font-size: 16px; font-weight: 700; padding: 14px 28px; border-radius: 999px; border: 0; cursor: pointer; }
+  .panel { max-width: 920px; margin: 42px auto 0; background: #fffdf8; border: 1px solid #e4dac6; border-radius: 16px; overflow: hidden; text-align: left; }
+  .plants { display: flex; gap: 14px; padding: 20px; flex-wrap: wrap; }
+  .plant { flex: 1 1 240px; border: 1px solid #eadfc9; border-radius: 12px; padding: 16px; background: #fff; }
+  .plant b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .plant .meta { display: block; font-size: 12.5px; color: #7a8a7e; margin-bottom: 12px; }
+  .drop { height: 8px; border-radius: 5px; background: #dcebe0; margin-bottom: 7px; }
+  .drop .fill { display: block; height: 100%; border-radius: 5px; background: #7fb069; transition: width .5s; }
+  .status { font-size: 13px; font-weight: 600; color: #b06a45; margin: 10px 0; }
+  .status.ok { color: #3d7a4a; }
+  .water { background: #1d3b2a; color: #f2f7ef; border: 0; border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .cap { font-size: 14.5px; color: #54655a; border-top: 1px solid #eadfc9; padding: 13px 18px; background: #f6efe0; }
+  .bar { display: flex; gap: 12px; align-items: center; border-top: 1px solid #eadfc9; padding: 14px 18px; background: #fffdf8; flex-wrap: wrap; }
+  .bar button { background: #fff; color: #1d3b2a; border: 1px solid #1d3b2a; border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .bar input, .bar select { font-size: 14px; padding: 9px 12px; border: 1px solid #cdbfa4; border-radius: 8px; }
+  #snoozeNote { font-size: 13.5px; font-weight: 600; color: #b06a45; }
+  .steps { display: flex; gap: 14px; margin-top: 30px; }
+  .step { flex: 1; border: 1px solid #e4dac6; border-radius: 12px; padding: 16px; background: #fffdf8; text-align: left; }
+  .step.on { background: #1d3b2a; color: #f2f7ef; border-color: #1d3b2a; }
+  .step .n { font-size: 12px; opacity: .7; margin-bottom: 8px; }
+  .step h3 { font-size: 17px; margin-bottom: 6px; }
+  .step p { font-size: 13px; line-height: 1.45; opacity: .88; }
+</style></head>
+<body>
+  <p class="eyebrow">CARE BOARD</p>
+  <h1>Plants that stay alive on your schedule.</h1>
+  <p class="sub">Fern is a plant care app for forgetful humans: tell it each plant&rsquo;s light and thirst, and get a nudge only when a drink is actually due.</p>
+  <p><button class="cta" id="tryBtn" type="button">Try the care board</button></p>
+
+  <div class="panel" id="board">
+    <div class="plants" id="plants">
+      <div class="plant">
+        <b>Monstera</b><span class="meta">Bright, indirect light</span>
+        <div class="drop"><span class="fill" style="width:30%"></span></div>
+        <p class="status">Due today</p>
+        <button class="water" type="button">Water Monstera</button>
+      </div>
+      <div class="plant">
+        <b>Fiddle-leaf fig</b><span class="meta">Steady light, deep drinks</span>
+        <div class="drop"><span class="fill" style="width:55%"></span></div>
+        <p class="status ok">Watered Thursday</p>
+        <button class="water" type="button">Water Fiddle-leaf fig</button>
+      </div>
+      <div class="plant">
+        <b>Basil</b><span class="meta">Full sun, thirsty</span>
+        <div class="drop"><span class="fill" style="width:18%"></span></div>
+        <p class="status">Due today</p>
+        <button class="water" type="button">Water Basil</button>
+      </div>
+    </div>
+    <p class="cap">Your plants, your light, your watering days — all in one board.</p>
+    <div class="bar">
+      <button id="snoozeBtn" type="button">Snooze reminders</button>
+      <span id="snoozeNote" hidden>Reminders snoozed until Monday while you&rsquo;re away.</span>
+      <input id="newName" type="text" placeholder="New plant name" aria-label="New plant name">
+      <select id="newThirst" aria-label="Thirst level">
+        <option>Thirsty</option><option>Steady</option><option>Patient</option>
+      </select>
+      <button id="addBtn" type="button">Add plant</button>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step on"><p class="n">01</p><h3>Add your plants</h3><p>Start with the three by the window.</p></div>
+    <div class="step"><p class="n">02</p><h3>Set light and thirst</h3><p>Each plant gets its own rhythm.</p></div>
+    <div class="step"><p class="n">03</p><h3>Get reminders</h3><p>A nudge only when a drink is due.</p></div>
+    <div class="step"><p class="n">04</p><h3>Snooze for a trip</h3><p>Everything pauses while you&rsquo;re away.</p></div>
+  </div>
+
+<script>
+  var snoozed = false;
+  function bindPlant(card) {
+    var fill = card.querySelector('.fill');
+    var status = card.querySelector('.status');
+    var name = card.querySelector('b').textContent;
+    card.querySelector('.water').addEventListener('click', function () {
+      var w = Math.min(100, parseInt(fill.style.width || '0', 10) + 45);
+      fill.style.width = w + '%';
+      status.textContent = snoozed ? 'Watered — reminder snoozed' : 'Watered just now';
+      status.classList.add('ok');
+      card.querySelector('.water').textContent = 'Water ' + name + ' again';
+    });
+  }
+  document.querySelectorAll('.plant').forEach(bindPlant);
+  document.getElementById('tryBtn').addEventListener('click', function () {
+    document.getElementById('board').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  document.getElementById('snoozeBtn').addEventListener('click', function () {
+    snoozed = !snoozed;
+    document.getElementById('snoozeNote').hidden = !snoozed;
+    this.textContent = snoozed ? 'Resume reminders' : 'Snooze reminders';
+    document.querySelectorAll('.status:not(.ok)').forEach(function (s) {
+      s.textContent = snoozed ? 'Paused while you\u2019re away' : 'Due today';
+    });
+  });
+  document.getElementById('addBtn').addEventListener('click', function () {
+    var nameInput = document.getElementById('newName');
+    var name = nameInput.value.trim();
+    if (!name) { nameInput.focus(); return; }
+    var thirst = document.getElementById('newThirst').value;
+    var card = document.createElement('div');
+    card.className = 'plant';
+    var b = document.createElement('b'); b.textContent = name;
+    var meta = document.createElement('span'); meta.className = 'meta'; meta.textContent = thirst + ' plant';
+    var drop = document.createElement('div'); drop.className = 'drop';
+    var fill = document.createElement('span'); fill.className = 'fill'; fill.style.width = '25%';
+    drop.appendChild(fill);
+    var status = document.createElement('p'); status.className = 'status'; status.textContent = 'Due today';
+    var btn = document.createElement('button'); btn.className = 'water'; btn.type = 'button'; btn.textContent = 'Water ' + name;
+    card.appendChild(b); card.appendChild(meta); card.appendChild(drop); card.appendChild(status); card.appendChild(btn);
+    document.getElementById('plants').appendChild(card);
+    bindPlant(card);
+    nameInput.value = '';
+  });
+</script>
+</body>
+</html>

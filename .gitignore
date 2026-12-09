@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+skills/copywise-workspace/
+skills/copywise/evals/results/
+.copy/
+*.log
+examples/demo-project/frames/
+examples/demo-project/.cap-*.txt
+examples/demo-project/.filter.txt
+__pycache__/

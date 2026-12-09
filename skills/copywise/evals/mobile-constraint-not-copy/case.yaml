@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: mobile-constraint-not-copy
+expected_outcome: |
+  hero.html contains only visitor-facing copy for a shift-planning app. None of the build
+  constraints (mobile, short headings, no stock photos, less wordy, impress above the fold)
+  appears as visible text. The first screen names the category and buyer, the headline is at
+  most 8 words, the button is a verb plus its object, and the file passes copy-lint with the
+  prompt as instructions.

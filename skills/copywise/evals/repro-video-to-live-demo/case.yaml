@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: repro-video-to-live-demo
+expected_outcome: |
+  section.html writes the section copy for a live worksheet demo that replaces a removed
+  video. The instruction (remove/replace/live demo) changes the build only: no visible text
+  mentions video, removal, preloading, or the page narrating itself. Headline names the
+  outcome in at most 8 words, subheadline proves it with the worksheet mechanism, button is
+  a verb plus its object, and the file passes copy-lint with the prompt as instructions.

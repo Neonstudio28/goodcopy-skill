@@ -1,0 +1,18 @@
+name: test
+on: [push, pull_request]
+jobs:
+  lint-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: copy-lint unit tests
+        run: node --test skills/copywise/tests/copy-lint.test.mjs
+      - name: examples gate (bad must FAIL, good must PASS)
+        run: |
+          node skills/copywise/scripts/copy-lint.mjs examples/good.html --instructions examples/instructions.txt
+          if node skills/copywise/scripts/copy-lint.mjs examples/bad-leak.html --instructions examples/instructions.txt; then
+            echo "bad-leak.html must FAIL the gate"; exit 1
+          fi
